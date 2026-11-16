@@ -1,0 +1,109 @@
+---
+title: "iiQuiz3"
+author: "iBrahim Ismail"
+date: "2026-11-15"
+output: html_document
+---
+1. Load the spotify dataset (available in github repository).
+```{r}
+library(tidyverse)
+spotifyDat <- read_csv("SpotifyDat Fall26.csv")
+```
+
+2. Create a bar graph of the artist column (Hint: use theme(axis.text.x = element_text(angle = 90)) to rotate the x axis).
+```{r}
+ggplot(spotifyDat, aes(x = artist, y = danceability)) +
+  geom_bar(stat = "identity") +
+  labs(x = "Artist", y = "Song Danceability") +
+  theme(axis.text.x = element_text(angle = 90))
+```
+Left to right explanation (L2RE) of code: use GG Plot and the spotify dat data to make a bar graph (using the identity of the values in rows) where the Y axis has song danceability and the X axis has the artist name. Label the X axis with artist and the Y axis with song dance ability. Rotate the X axis values 90°
+
+3. Add genre as a third variable in your graph.
+```{r}
+ggplot(spotifyDat, aes(x = artist, y = danceability, fill = genre)) +
+  geom_bar(stat = "identity") +
+  labs(x = "Artist", y = "Song Danceability") +
+  theme(axis.text.x = element_text(angle = 90), legend.position = "none")
+```
+Same L2RE as 2 just added a third variable as the color fill and removed legend cus it broke the graph the first time i clicked enter.
+
+4. Use color brewer to add color to your graph in 3. 
+```{r}
+library(RColorBrewer)
+ggplot(spotifyDat, aes(x = artist, y = danceability, fill = genre)) +
+  geom_bar(stat = "identity") +
+  scale_fill_brewer(palette = "Set2") +
+  labs(x = "Artist", y = "Song Danceability") +
+  theme(axis.text.x = element_text(angle = 90), legend.position = "none")
+```
+Same L2RE as 2 just added a third variable as the color fill and removed legend and added a color pallete
+
+5. Place the legend for the graph you made in 3 on the bottom of the graph. 
+```{r}
+ggplot(spotifyDat, aes(x = artist, y = danceability, fill = genre)) +
+  geom_bar(stat = "identity") +
+  labs(x = "Artist", y = "Song Danceability") +
+  theme(axis.text.x = element_text(angle = 90), legend.position = "bottom")
+```
+no AI used. just removed the colro pallete line and put bottom in the legend position quotes.
+
+As you probably recognized, the graph you made is really hard to read.
+#yup its hideous
+
+6. Separate the genre column into multiple columns (e.g. so each genre listed is in a unique column)
+```{r}
+wideSpotifyDat <- separate(
+  spotifyDat,
+  genre,
+  into = c("genre1", "genre2", "genre3", "genre4", "genre5", "genre6", "genre7"),
+  sep = ", ",
+)
+```
+L2RE: Make a new sub-data set called wide Spotify dat from the Spotify dat data and now focusing on the genre column, turn it into seven columns with genre and then the number one through 7 and separate it by ", "
+
+7. Use these genre columns to create a dataset in long format.
+```{r}
+longSpotifyDat <- pivot_longer(
+  wideSpotifyDat,
+  cols = genre1:genre7,
+  names_to = "genreColumn",
+  values_to = "genre",
+  values_drop_na = TRUE
+)
+```
+L2RE: Make a new sub-data set called long Spotify dat from the wide Spotify dat data and for the columns, genre one through genre 7, change the names of those columns into genre column and the values to a column called genre. All not available values, well, drop 'em
+
+8.use facet wrap to make graphs of artist by genre 
+```{r}
+ggplot(longSpotifyDat, aes(x = artist, y = danceability)) +
+  geom_bar(stat = "identity") +
+  facet_wrap(~ genre) +
+  labs(x = "Artist", y = "Song Danceability") +
+  theme(axis.text.x = element_text(angle = 90))
+```
+L2RE: Use GG plot and the long Spotify data to make a graph that on the X axis has the artist and the Y axis have the danceability value of the song. Have this be a bar graph and use the identity of the entries in the boxes of the data and label the X axis with artist and y axis with song dance ability and rotate all the artist names 90°
+-------
+
+9. Create a graph that includes the variables tempo and dancability. 
+```{r}
+ggplot(spotifyDat, aes(x = tempo, y = danceability)) +
+  geom_point() +
+  labs(x = "Tempo (BPM)", y = "Song Danceability")
+```
+
+10. Add popularity as a third variable. 
+```{r}
+ggplot(spotifyDat, aes(x = tempo, y = danceability, color = popularity)) +
+  geom_point() +
+  labs(x = "Tempo (BPM)", y = "Song Danceability", color = "Popularity")
+```
+
+11. Use viridis as a color in your graph from #10
+```{r}
+library(viridis)
+ggplot(spotifyDat, aes(x = tempo, y = danceability, color = popularity)) +
+  geom_point() +
+  scale_color_viridis(name = "Popularity") +
+  labs(x = "Tempo (BPM)", y = "Song Danceability")
+```

@@ -44,11 +44,15 @@ jayZDat
 Describing the code left to right: 'make a data set called jayzdat from billboard, including Rose/items that have the value 'Jay-Z' as the artist. not case sensetive.
 Now show it'
 
+AW comment: what is grepl doing? (this is not a typical use of grepl function)
+
 2. In the original dataset, use filter to find information about the song "All the small things." What was the highest position (i.e. lowest number) this song reached on the billboard 100? 
 ```{r}
 min(billboard[billboard$track=="All The Small Things", 4:79], na.rm = TRUE)
 ```
 Describing the code left to right: 'get the minimum value from the billboard data set for the row with the track as "All The Small Things" only looking at the columns that represent a ranking in a given week. Whatever is not available, remove.
+
+AW comment: this problem asked you to use the filter function specifically
 
 3. Create a subset of data for songs Tim McGraw sang. Summarize the data for wk 1.
 ```{r}
